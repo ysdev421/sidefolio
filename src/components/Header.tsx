@@ -10,7 +10,7 @@ interface HeaderProps {
 }
 
 const SECTION_LABELS: Record<string, { sub: string; title: string }> = {
-  home: { sub: 'Side Business Portfolio 繝ｻ 繝弱・繝・C蝓ｺ蝨ｰ', title: 'SideFolio' },
+  home: { sub: 'Side Business Portfolio - NB BASE', title: 'SideFolio' },
   sedori: { sub: 'Resale Management', title: 'せどり管理' },
   keikoji: { sub: 'MNP Management', title: '回線案件管理' },
   annualSummary: { sub: 'Annual Summary', title: '年間サマリー' },
