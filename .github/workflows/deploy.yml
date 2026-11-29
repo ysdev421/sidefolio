@@ -1,0 +1,28 @@
+name: Deploy to notebook
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-notebook
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Connect Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+      - name: Trigger Dokploy deploy
+        env:
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+        run: |
+          curl -fsS -X POST "https://c0115179.taild7cc7f.ts.net/api/application.deploy" \
+            -H "x-api-key: $DOKPLOY_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"applicationId\":\"HCpbT3YGPeOQNwxvITQTW\",\"title\":\"GitHub push ${{ github.sha }}\"}"
