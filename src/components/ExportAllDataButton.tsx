@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Download } from 'lucide-react';
-import { collection, getDocs, type QueryDocumentSnapshot } from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
 // pokeso移行用: ログイン済みユーザーが全コレクションを生JSONでダウンロードする（読み取りのみ）
@@ -47,7 +47,7 @@ export function ExportAllDataButton() {
       const counts: string[] = [];
       for (const name of COLLECTIONS) {
         const snap = await getDocs(collection(db, name));
-        out[name] = snap.docs.map((d: QueryDocumentSnapshot) => ({ _id: d.id, ...(serialize(d.data()) as Record<string, unknown>) }));
+        out[name] = snap.docs.map((d: { id: string; data: () => Record<string, unknown> }) => ({ _id: d.id, ...(serialize(d.data()) as Record<string, unknown>) }));
         counts.push(`${name}:${snap.size}`);
       }
       const blob = new Blob([JSON.stringify(out)], { type: 'application/json' });
