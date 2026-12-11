@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronLeft, KeyRound, LogOut } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { ChangePasswordModal } from '@/components/ChangePasswordModal';
+import { ExportAllDataButton } from '@/components/ExportAllDataButton';
 
 interface HeaderProps {
   userName?: string;
@@ -46,6 +47,8 @@ export function Header({ userName, appSection = 'home', onBack }: HeaderProps) {
 
             <div className="flex items-center gap-2 sm:gap-3">
               <div className="hidden md:block text-sm text-slate-700 max-w-[220px] truncate">{userName}</div>
+
+              <ExportAllDataButton />
 
               <button
                 onClick={() => setShowPasswordModal(true)}
